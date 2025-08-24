@@ -1,0 +1,124 @@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tutor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div id="app">
+    <header>
+        <div class="hamburger" onclick="toggleDropdown()">☰</div>
+        <div class="header-center">
+            <h1 id="logo" onclick="goToMainAndCloseDropdown()">Study Tutor</h1>
+        </div>
+        <div class="header-right">
+            <div id="userInfo" style="display: none;">
+                <span id="usernameDisplay"></span>
+                <div class="score" id="scoreDisplay"></div>
+            </div>
+            <div id="authStatus"></div>
+        </div>
+    </header>
+
+    <div class="dropdown" id="dropdownMenu">
+        <a href="#" onclick="showSection('main')"><i class="fas fa-home"></i> 메인화면</a>
+        <a href="#" id="authLink" onclick="showSection('auth')"><i class="fas fa-key"></i> 로그인/회원가입</a>
+        <a href="#" id="shopLink" onclick="showSection('shop')" style="display: none;"><i class="fas fa-store"></i> 상점</a>
+        <a href="#" id="logLink" onclick="showSection('log')" style="display: none;"><i class="fas fa-book"></i> 기록장</a>
+        <a href="#" id="profileLink" onclick="showSection('profile')" style="display: none;"><i class="fas fa-user"></i> 프로필</a>
+        <a href="#" onclick="showSection('board')"><i class="fas fa-comments"></i> 질문게시판</a>
+    </div>
+
+    <section id="mainSection" class="active">
+
+        <div id="missionSection">
+            <div class="mission-box" id="dailyMissionBox">
+                <div class="mission-text" id="dailyMissionText"></div>
+                <div class="mission-status">진행 상황: <span id="dailyMissionPercent">0.0%</span></div>
+                <div class="progress-bar"><div id="dailyMissionProgress" class="progress-fill"></div></div>
+            </div>
+
+            <div class="mission-box" id="weeklyMissionBox">
+                <div class="mission-text" id="weeklyMissionText"></div>
+                <div class="mission-status">진행 상황: <span id="weeklyMissionPercent">0.0%</span></div>
+                <div class="progress-bar"><div id="weeklyMissionProgress" class="progress-fill"></div></div>
+            </div>
+        </div>
+        <div class="mission-box">
+            <div class="timer-container">
+                <svg viewBox="0 0 100 100" class="timer-circle">
+                    <circle cx="50" cy="50" r="45" class="bg"/>
+                    <circle cx="50" cy="50" r="45" class="progress" id="timerProgress"/>
+                    <text x="50" y="50" text-anchor="middle"
+                            alignment-baseline="middle" dominant-baseline="middle"
+                            class="time-text" id="timeText">00:00</text>
+                </svg>
+                <button id="startPauseBtn" onclick="toggleStartPause()">▶ 시작</button>
+                <p id="timerRewardText">(1분마다 2점 추가)</p>
+            </div>
+        </div>
+        <div class="mission-box">
+            <div id="totalTimeDisplay">누적 공부 시간: 00:00:00</div>
+            <div id="bestTimeDisplay">최고 공부 시간: 00:00:00</div>
+        </div>
+    </section>
+
+    <section id="profileSection">
+        <div class="auth-container">
+            <h3>내 프로필</h3>
+            <p id="profileName">이름: </p>
+            <p id="profileScore">점수: </p>
+            <button onclick="logoutUser()">로그아웃</button>
+        </div>
+    </section>
+    
+    <section id="shopSection">
+        <h2>상점</h2>
+    </section>
+
+    <section id="logSection">
+        <h2>기록장</h2>
+    </section>
+
+    <section id="authSection">
+        <div class="auth-container">
+            <div id="loginForm">
+                <h3>로그인</h3>
+                <input type="text" id="loginId" placeholder="아이디">
+                <input type="password" id="loginPw" placeholder="비밀번호">
+                <button onclick="handleLogin()">로그인</button>
+                <p>아직 회원이 아니신가요? <a href="#" onclick="showSignup()">회원가입</a></p>
+                <p class="record-message">비회원 상태에서는 기록이 저장되지 않습니다. 로그인하고 나의 학습 기록을 안전하게 관리하세요!</p>
+            </div>
+            <div id="signupForm" style="display: none;">
+                <h3>회원가입</h3>
+                <input type="text" id="signupId" placeholder="아이디">
+                <input type="password" id="signupPw" placeholder="비밀번호">
+                <input type="password" id="signupPwConfirm" placeholder="비밀번호 확인">
+                <button onclick="handleSignup()">회원가입</button>
+                <p>이미 회원이신가요? <a href="#" onclick="showLogin()">로그인</a></p>
+                <p class="record-message">비회원 상태에서는 기록이 저장되지 않습니다. 로그인하고 나의 학습 기록을 안전하게 관리하세요!</p>
+            </div>
+        </div>
+    </section>
+    <section id="boardSection">
+        <div class="board-header">
+            <h2>질문 게시판</h2>
+            <div class="subject-buttons">
+                <button onclick="filterQuestions('전체')" class="active">전체</button>
+                <button onclick="filterQuestions('국어')">국어</button>
+                <button onclick="filterQuestions('수학')">수학</button>
+                <button onclick="filterQuestions('영어')">영어</button>
+                <button onclick="filterQuestions('과학')">과학</button>
+                <button onclick="filterQuestions('사회')">사회</button>
+                <button onclick="filterQuestions('기타')">기타</button>
+            </div>
+        </div>
+        <ul class="question-list" id="questionList"></ul>
+        <button class="write-button" onclick="addQuestion()">＋</button>
+    </section>
+</div>
+
+<script src="script.js"></script>
+</body>

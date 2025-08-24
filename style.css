@@ -1,0 +1,134 @@
+/* 기본 스타일 */
+body { margin:0; font-family:'Segoe UI',sans-serif; background:#f9f9f9; }
+header {
+    background: #4A90E2;
+    color: white;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+.header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+header h1 { font-size:1.5em; cursor:pointer; }
+.hamburger { font-size:1.5em; cursor:pointer; }
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+/* 유저 정보 표시 스타일 (새로 추가) */
+#userInfo {
+    text-align: right;
+    font-size: 0.9em;
+}
+#usernameDisplay {
+    font-weight: bold;
+    display: block;
+}
+.dropdown { display:none; flex-direction:column; background:#fff; border-bottom:1px solid #ddd; }
+.dropdown a { padding:10px; text-decoration:none; color:#333; border-top:1px solid #eee; }
+/* 드롭다운 메뉴 아이콘 스타일 */
+.dropdown a i {
+    color: #4A90E2; /* 로고 색상과 동일 */
+    margin-right: 8px; /* 아이콘과 텍스트 사이 간격 */
+    width: 20px; /* 아이콘 크기 통일 */
+    text-align: center;
+}
+
+/* 섹션 전환 */
+section { display:none; padding:20px; }
+section.active { display:block; }
+
+/* 미션 박스 */
+.mission-box { background:#fff; border-radius:10px; padding:15px 20px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1); margin-bottom:20px; }
+.mission-text { font-size:1.1em; margin-bottom:10px; }
+.mission-status { font-size:0.9em; color:#555; }
+
+/* 진행 바 */
+.progress-bar { width:100%; height:12px; background:#eee; border-radius:6px; margin-top:5px; overflow:hidden; }
+.progress-fill {
+    height: 100%;
+    width: 100%;
+    background: #4A90E2;
+    border-radius: 6px;
+    transition: transform 0.5s ease;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* 타이머 */
+.timer-container { display:flex; flex-direction:column; align-items:center; }
+.timer-container button { margin:5px; padding:8px 15px; border:none; border-radius:5px; background:#4A90E2; color:white; font-size:1em; cursor:pointer; }
+.timer-container button:hover { background:#357ABD; }
+
+.timer-circle { width:150px; height:150px; margin:0 auto; }
+.timer-circle circle { fill:none; stroke-width:10; transform:rotate(-90deg); transform-origin:50% 50%; stroke-linecap:round; vector-effect:non-scaling-stroke; }
+.timer-circle .bg { stroke:#4A90E2; }
+.timer-circle .progress { stroke:#4A90E2; stroke-dasharray:282.6; stroke-dashoffset:282.6; transition:stroke-dashoffset 1s linear; }
+.time-text { font-size:18px; fill:#333; }
+
+/* 게시판 */
+.subject-buttons { display:flex; flex-wrap:wrap; gap:5px; }
+.subject-buttons button { padding:8px 12px; border:none; border-radius:5px; background:#eee; cursor:pointer; }
+.subject-buttons button.active { background:#4A90E2; color:white; font-weight:bold; }
+.question-list { list-style:none; padding:0; margin-top:20px; }
+.question-list li { background:#fff; border-left:5px solid #4A90E2; margin-bottom:10px; padding:10px; border-radius:5px; }
+.write-button { position:fixed; bottom:20px; right:20px; width:55px; height:55px; border-radius:50%; background:#4A90E2; color:white; font-size:24px; border:none; cursor:pointer; box-shadow:0 3px 6px rgba(0,0,0,0.2); }
+
+/* 상점/기록장 페이지 제목 스타일 (새로 추가) */
+#shopSection h2, #logSection h2 {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #4A90E2;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 인증 섹션 */
+#authSection .auth-container, #profileSection .auth-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 20px auto;
+}
+#authSection h3, #profileSection h3 {
+    text-align: center;
+    color: #4A90E2;
+}
+#authSection input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+#authSection button, #profileSection button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background: #4A90E2;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+}
+#authSection p.record-message {
+    font-size: 0.8em;
+    color: #555;
+    text-align: center;
+    margin-top: 10px;
+}
+#profileSection p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #333;
+    font-weight: bold;
+}
